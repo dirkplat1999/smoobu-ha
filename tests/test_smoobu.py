@@ -61,3 +61,20 @@ async def test_all(hass: HomeAssistant):
         await hass.async_block_till_done()
         print("options", r["type"], entry.state)
         assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_movements(hass: HomeAssistant):
+    with patch(P+"get_me", return_value={"id": 7, "firstName": "Dirk", "lastName": "Plat"}), \
+         patch(P+"get_apartments", return_value=[{"id": 10, "name": "Huisje 10"}, {"id": 11, "name": "Huisje 11"}]), \
+         patch(P+"get_reservations", return_value=BOOKINGS), patch(P+"get_threads", return_value=THREADS):
+        entry = MockConfigEntry(domain="smoobu", title="Smoobu", data={"api_key": "k", "api_secret": "s"}, unique_id="7")
+        entry.add_to_hass(hass)
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+        ids = [s.entity_id for s in hass.states.async_all("calendar")]
+        print(ids)
+        mv = [i for i in ids if "arrivals" in i or "aankomst" in i or "movements" in i]
+        assert mv
+        ev = await hass.services.async_call("calendar", "get_events", {"entity_id": mv[0], "duration": {"days": 14}}, blocking=True, return_response=True)
+        for e in ev[mv[0]]["events"]: print(e["start"], e["end"], e["summary"])
+        print(hass.states.get(mv[0]).attributes.get("message"))

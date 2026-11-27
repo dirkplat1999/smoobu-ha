@@ -46,20 +46,43 @@
   },
   "entity": {
     "calendar": {
-      "bookings": { "name": "Bookings" },
-      "all_bookings": { "name": "All bookings" }
+      "bookings": {
+        "name": "Bookings"
+      },
+      "all_bookings": {
+        "name": "All bookings"
+      },
+      "movements": {
+        "name": "Arrivals & departures"
+      }
     },
     "sensor": {
-      "unread_messages": { "name": "Unread messages" },
-      "latest_message": { "name": "Latest message" },
-      "arrivals_today": { "name": "Arrivals today" },
-      "departures_today": { "name": "Departures today" },
-      "upcoming_bookings": { "name": "Bookings next 30 days" },
-      "current_guest": { "name": "Current guest" },
-      "next_arrival": { "name": "Next arrival" }
+      "unread_messages": {
+        "name": "Unread messages"
+      },
+      "latest_message": {
+        "name": "Latest message"
+      },
+      "arrivals_today": {
+        "name": "Arrivals today"
+      },
+      "departures_today": {
+        "name": "Departures today"
+      },
+      "upcoming_bookings": {
+        "name": "Bookings next 30 days"
+      },
+      "current_guest": {
+        "name": "Current guest"
+      },
+      "next_arrival": {
+        "name": "Next arrival"
+      }
     },
     "binary_sensor": {
-      "occupied": { "name": "Occupied" }
+      "occupied": {
+        "name": "Occupied"
+      }
     }
   },
   "selector": {
@@ -75,28 +98,58 @@
       "name": "Send message",
       "description": "Send a message to the guest (or a host note) of a Smoobu booking.",
       "fields": {
-        "config_entry_id": { "name": "Smoobu account", "description": "Only needed with multiple accounts." },
-        "reservation_id": { "name": "Booking ID", "description": "Smoobu reservation ID." },
-        "message": { "name": "Message", "description": "Text (plain or HTML)." },
-        "subject": { "name": "Subject", "description": "Optional subject." },
-        "recipient": { "name": "Recipient", "description": "Guest or host." },
-        "internal": { "name": "Internal", "description": "Host messages only: hidden from the guest." }
+        "config_entry_id": {
+          "name": "Smoobu account",
+          "description": "Only needed with multiple accounts."
+        },
+        "reservation_id": {
+          "name": "Booking ID",
+          "description": "Smoobu reservation ID."
+        },
+        "message": {
+          "name": "Message",
+          "description": "Text (plain or HTML)."
+        },
+        "subject": {
+          "name": "Subject",
+          "description": "Optional subject."
+        },
+        "recipient": {
+          "name": "Recipient",
+          "description": "Guest or host."
+        },
+        "internal": {
+          "name": "Internal",
+          "description": "Host messages only: hidden from the guest."
+        }
       }
     },
     "get_messages": {
       "name": "Get messages",
       "description": "Return the full conversation of a booking.",
       "fields": {
-        "config_entry_id": { "name": "Smoobu account", "description": "Only needed with multiple accounts." },
-        "reservation_id": { "name": "Booking ID", "description": "Smoobu reservation ID." },
-        "only_guest": { "name": "Only guest messages", "description": "Off = also internal/host messages." }
+        "config_entry_id": {
+          "name": "Smoobu account",
+          "description": "Only needed with multiple accounts."
+        },
+        "reservation_id": {
+          "name": "Booking ID",
+          "description": "Smoobu reservation ID."
+        },
+        "only_guest": {
+          "name": "Only guest messages",
+          "description": "Off = also internal/host messages."
+        }
       }
     },
     "refresh": {
       "name": "Refresh",
       "description": "Fetch bookings and messages from Smoobu now.",
       "fields": {
-        "config_entry_id": { "name": "Smoobu account", "description": "Only needed with multiple accounts." }
+        "config_entry_id": {
+          "name": "Smoobu account",
+          "description": "Only needed with multiple accounts."
+        }
       }
     }
   }

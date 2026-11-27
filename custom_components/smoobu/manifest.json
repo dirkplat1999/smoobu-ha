@@ -1,14 +1,20 @@
 {
   "domain": "smoobu",
   "name": "Smoobu",
-  "after_dependencies": ["cloud"],
-  "codeowners": ["@dirkplat1999"],
+  "after_dependencies": [
+    "cloud"
+  ],
+  "codeowners": [
+    "@dirkplat1999"
+  ],
   "config_flow": true,
-  "dependencies": ["webhook"],
+  "dependencies": [
+    "webhook"
+  ],
   "documentation": "https://github.com/dirkplat1999/smoobu-ha",
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/dirkplat1999/smoobu-ha/issues",
   "requirements": [],
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

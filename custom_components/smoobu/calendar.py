@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime, timedelta
 
 from homeassistant.components.calendar import CalendarEntity, CalendarEvent
 from homeassistant.core import HomeAssistant
@@ -20,11 +20,49 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     coordinator = entry.runtime_data
-    entities: list[SmoobuCalendar] = [SmoobuCalendar(coordinator, None)]
-    entities.extend(
-        SmoobuCalendar(coordinator, apt_id) for apt_id in coordinator.data.apartments
-    )
+    entities: list[CalendarEntity] = [SmoobuCalendar(coordinator, None)]
+    for apt_id in coordinator.data.apartments:
+        entities.append(SmoobuCalendar(coordinator, apt_id))
+        entities.append(SmoobuMovementsCalendar(coordinator, apt_id))
     async_add_entities(entities)
+
+
+def _movement_events(res: Reservation) -> list[CalendarEvent]:
+    """All-day events on the arrival and on the departure day."""
+    if res.is_blocked:
+        return []
+    persons = res.adults + res.children
+    nights = f"{res.nights} {'nacht' if res.nights == 1 else 'nachten'}"
+    info = [f"{persons} pers", nights]
+    if res.channel:
+        info.append(res.channel)
+    details = []
+    if res.phone:
+        details.append(f"Telefoon: {res.phone}")
+    if res.email:
+        details.append(f"E-mail: {res.email}")
+    if res.notice:
+        details.append(f"Notitie: {res.notice}")
+    details.append(f"Smoobu ID: {res.id}")
+    period = f"{res.arrival:%d-%m} {res.check_in:%H:%M} t/m {res.departure:%d-%m} {res.check_out:%H:%M}"
+    return [
+        CalendarEvent(
+            start=res.arrival,
+            end=res.arrival + timedelta(days=1),
+            summary=f"🟢 {res.check_in:%H:%M} Aankomst {res.guest_name or 'gast'} · {' · '.join(info)}",
+            description="\n".join([f"Verblijf: {period}", *details]),
+            location=res.apartment_name,
+            uid=f"smoobu-{res.id}-in",
+        ),
+        CalendarEvent(
+            start=res.departure,
+            end=res.departure + timedelta(days=1),
+            summary=f"🔴 {res.check_out:%H:%M} Vertrek {res.guest_name or 'gast'}",
+            description="\n".join([f"Verblijf: {period}", *details]),
+            location=res.apartment_name,
+            uid=f"smoobu-{res.id}-out",
+        ),
+    ]
 
 
 def _event(res: Reservation, include_apartment: bool) -> CalendarEvent:
@@ -114,3 +152,46 @@ class SmoobuCalendar(SmoobuEntity, CalendarEntity):
             for r in reservations
             if r.start < end_date and r.end > start_date
         ]
+
+
+class SmoobuMovementsCalendar(SmoobuEntity, CalendarEntity):
+    """Arrivals and departures as separate all-day items (per apartment)."""
+
+    def __init__(self, coordinator: SmoobuCoordinator, apartment_id: int) -> None:
+        super().__init__(coordinator, "movements", apartment_id)
+
+    def _events_between(self, reservations, start: date, end: date) -> list[CalendarEvent]:
+        events: list[CalendarEvent] = []
+        for res in reservations:
+            for ev in _movement_events(res):
+                if start <= ev.start < end:
+                    events.append(ev)
+        events.sort(key=lambda e: (e.start, 0 if "Vertrek" in e.summary else 1))
+        return events
+
+    @property
+    def event(self) -> CalendarEvent | None:
+        today = dt_util.now().date()
+        events = self._events_between(
+            self.coordinator.reservations_for(self.apartment_id),
+            today,
+            today + timedelta(days=400),
+        )
+        return events[0] if events else None
+
+    async def async_get_events(
+        self, hass: HomeAssistant, start_date: datetime, end_date: datetime
+    ) -> list[CalendarEvent]:
+        data = self.coordinator.data
+        reservations = self.coordinator.reservations_for(self.apartment_id)
+        if data and (
+            start_date.date() < data.window_start or end_date.date() > data.window_end
+        ):
+            try:
+                fetched = await self.coordinator.async_fetch_range(
+                    start_date.date() - timedelta(days=60), end_date.date()
+                )
+                reservations = [r for r in fetched if r.apartment_id == self.apartment_id]
+            except SmoobuError:
+                pass
+        return self._events_between(reservations, start_date.date(), end_date.date() + timedelta(days=1))

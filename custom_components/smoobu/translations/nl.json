@@ -46,20 +46,43 @@
   },
   "entity": {
     "calendar": {
-      "bookings": { "name": "Boekingen" },
-      "all_bookings": { "name": "Alle boekingen" }
+      "bookings": {
+        "name": "Boekingen"
+      },
+      "all_bookings": {
+        "name": "Alle boekingen"
+      },
+      "movements": {
+        "name": "Aankomst & vertrek"
+      }
     },
     "sensor": {
-      "unread_messages": { "name": "Ongelezen berichten" },
-      "latest_message": { "name": "Laatste bericht" },
-      "arrivals_today": { "name": "Aankomsten vandaag" },
-      "departures_today": { "name": "Vertrekken vandaag" },
-      "upcoming_bookings": { "name": "Boekingen komende 30 dagen" },
-      "current_guest": { "name": "Huidige gast" },
-      "next_arrival": { "name": "Volgende aankomst" }
+      "unread_messages": {
+        "name": "Ongelezen berichten"
+      },
+      "latest_message": {
+        "name": "Laatste bericht"
+      },
+      "arrivals_today": {
+        "name": "Aankomsten vandaag"
+      },
+      "departures_today": {
+        "name": "Vertrekken vandaag"
+      },
+      "upcoming_bookings": {
+        "name": "Boekingen komende 30 dagen"
+      },
+      "current_guest": {
+        "name": "Huidige gast"
+      },
+      "next_arrival": {
+        "name": "Volgende aankomst"
+      }
     },
     "binary_sensor": {
-      "occupied": { "name": "Bezet" }
+      "occupied": {
+        "name": "Bezet"
+      }
     }
   },
   "selector": {
@@ -75,28 +98,58 @@
       "name": "Bericht versturen",
       "description": "Stuur een bericht naar de gast (of een host-notitie) van een Smoobu-boeking.",
       "fields": {
-        "config_entry_id": { "name": "Smoobu-account", "description": "Alleen nodig bij meerdere accounts." },
-        "reservation_id": { "name": "Boekings-ID", "description": "Smoobu-reserverings-ID." },
-        "message": { "name": "Bericht", "description": "Tekst (platte tekst of HTML)." },
-        "subject": { "name": "Onderwerp", "description": "Optioneel onderwerp." },
-        "recipient": { "name": "Ontvanger", "description": "Gast of host." },
-        "internal": { "name": "Intern", "description": "Alleen bij host: niet zichtbaar voor de gast." }
+        "config_entry_id": {
+          "name": "Smoobu-account",
+          "description": "Alleen nodig bij meerdere accounts."
+        },
+        "reservation_id": {
+          "name": "Boekings-ID",
+          "description": "Smoobu-reserverings-ID."
+        },
+        "message": {
+          "name": "Bericht",
+          "description": "Tekst (platte tekst of HTML)."
+        },
+        "subject": {
+          "name": "Onderwerp",
+          "description": "Optioneel onderwerp."
+        },
+        "recipient": {
+          "name": "Ontvanger",
+          "description": "Gast of host."
+        },
+        "internal": {
+          "name": "Intern",
+          "description": "Alleen bij host: niet zichtbaar voor de gast."
+        }
       }
     },
     "get_messages": {
       "name": "Berichten ophalen",
       "description": "Geeft het volledige gesprek van een boeking terug.",
       "fields": {
-        "config_entry_id": { "name": "Smoobu-account", "description": "Alleen nodig bij meerdere accounts." },
-        "reservation_id": { "name": "Boekings-ID", "description": "Smoobu-reserverings-ID." },
-        "only_guest": { "name": "Alleen gastberichten", "description": "Uit = ook interne/host-berichten." }
+        "config_entry_id": {
+          "name": "Smoobu-account",
+          "description": "Alleen nodig bij meerdere accounts."
+        },
+        "reservation_id": {
+          "name": "Boekings-ID",
+          "description": "Smoobu-reserverings-ID."
+        },
+        "only_guest": {
+          "name": "Alleen gastberichten",
+          "description": "Uit = ook interne/host-berichten."
+        }
       }
     },
     "refresh": {
       "name": "Verversen",
       "description": "Haal boekingen en berichten nu op uit Smoobu.",
       "fields": {
-        "config_entry_id": { "name": "Smoobu-account", "description": "Alleen nodig bij meerdere accounts." }
+        "config_entry_id": {
+          "name": "Smoobu-account",
+          "description": "Alleen nodig bij meerdere accounts."
+        }
       }
     }
   }
