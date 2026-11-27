@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Smoobu",
+        "description": "Create an API key in Smoobu under Settings → Advanced → API Keys, click \"Generate Secret\" and paste both here. The secret is shown only once.",
+        "data": {
+          "api_key": "API key",
+          "api_secret": "API secret"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate Smoobu",
+        "description": "The Smoobu key was rejected. Enter a valid API key and secret.",
+        "data": {
+          "api_key": "API key",
+          "api_secret": "API secret"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid API key or secret (or the Home Assistant clock is off by more than 5 minutes).",
+      "cannot_connect": "Could not connect to Smoobu.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This Smoobu account is already configured.",
+      "reauth_successful": "Re-authentication successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Smoobu options",
+        "data": {
+          "scan_interval": "Polling interval (minutes)",
+          "days_past": "Days in the past to load",
+          "days_future": "Days in the future to load",
+          "default_check_in": "Default check-in time (HH:MM)",
+          "default_check_out": "Default check-out time (HH:MM)",
+          "show_blocked": "Show blocked periods",
+          "use_webhook": "Use Smoobu webhook (instant updates, needs Nabu Casa or an external HTTPS URL)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "calendar": {
+      "bookings": { "name": "Bookings" },
+      "all_bookings": { "name": "All bookings" }
+    },
+    "sensor": {
+      "unread_messages": { "name": "Unread messages" },
+      "latest_message": { "name": "Latest message" },
+      "arrivals_today": { "name": "Arrivals today" },
+      "departures_today": { "name": "Departures today" },
+      "upcoming_bookings": { "name": "Bookings next 30 days" },
+      "current_guest": { "name": "Current guest" },
+      "next_arrival": { "name": "Next arrival" }
+    },
+    "binary_sensor": {
+      "occupied": { "name": "Occupied" }
+    }
+  },
+  "selector": {
+    "recipient": {
+      "options": {
+        "guest": "Guest",
+        "host": "Host (own note)"
+      }
+    }
+  },
+  "services": {
+    "send_message": {
+      "name": "Send message",
+      "description": "Send a message to the guest (or a host note) of a Smoobu booking.",
+      "fields": {
+        "config_entry_id": { "name": "Smoobu account", "description": "Only needed with multiple accounts." },
+        "reservation_id": { "name": "Booking ID", "description": "Smoobu reservation ID." },
+        "message": { "name": "Message", "description": "Text (plain or HTML)." },
+        "subject": { "name": "Subject", "description": "Optional subject." },
+        "recipient": { "name": "Recipient", "description": "Guest or host." },
+        "internal": { "name": "Internal", "description": "Host messages only: hidden from the guest." }
+      }
+    },
+    "get_messages": {
+      "name": "Get messages",
+      "description": "Return the full conversation of a booking.",
+      "fields": {
+        "config_entry_id": { "name": "Smoobu account", "description": "Only needed with multiple accounts." },
+        "reservation_id": { "name": "Booking ID", "description": "Smoobu reservation ID." },
+        "only_guest": { "name": "Only guest messages", "description": "Off = also internal/host messages." }
+      }
+    },
+    "refresh": {
+      "name": "Refresh",
+      "description": "Fetch bookings and messages from Smoobu now.",
+      "fields": {
+        "config_entry_id": { "name": "Smoobu account", "description": "Only needed with multiple accounts." }
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+send_message:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: smoobu
+    reservation_id:
+      required: true
+      example: 123456
+      selector:
+        number:
+          min: 1
+          max: 999999999
+          mode: box
+    message:
+      required: true
+      example: "Welkom! De sleutel ligt in het sleutelkastje, code 1234."
+      selector:
+        text:
+          multiline: true
+    subject:
+      selector:
+        text:
+    recipient:
+      default: guest
+      selector:
+        select:
+          translation_key: recipient
+          options:
+            - guest
+            - host
+    internal:
+      default: false
+      selector:
+        boolean:
+
+get_messages:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: smoobu
+    reservation_id:
+      required: true
+      example: 123456
+      selector:
+        number:
+          min: 1
+          max: 999999999
+          mode: box
+    only_guest:
+      default: true
+      selector:
+        boolean:
+
+refresh:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: smoobu

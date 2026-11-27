@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smoobu koppelen",
+        "description": "Maak in Smoobu een API-sleutel aan via Instellingen → Geavanceerd → API-sleutels, klik op \"Generate Secret\" en plak beide hier. Het secret wordt maar één keer getoond.",
+        "data": {
+          "api_key": "API-sleutel",
+          "api_secret": "API-secret"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Smoobu opnieuw koppelen",
+        "description": "De Smoobu-sleutel werd geweigerd. Vul een geldige API-sleutel en secret in.",
+        "data": {
+          "api_key": "API-sleutel",
+          "api_secret": "API-secret"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Ongeldige API-sleutel of secret (of de klok van Home Assistant loopt meer dan 5 minuten verkeerd).",
+      "cannot_connect": "Kan geen verbinding maken met Smoobu.",
+      "unknown": "Onverwachte fout."
+    },
+    "abort": {
+      "already_configured": "Dit Smoobu-account is al gekoppeld.",
+      "reauth_successful": "Opnieuw koppelen gelukt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Smoobu-opties",
+        "data": {
+          "scan_interval": "Ophaalinterval (minuten)",
+          "days_past": "Aantal dagen terug ophalen",
+          "days_future": "Aantal dagen vooruit ophalen",
+          "default_check_in": "Standaard inchecktijd (UU:MM)",
+          "default_check_out": "Standaard uitchecktijd (UU:MM)",
+          "show_blocked": "Geblokkeerde periodes tonen",
+          "use_webhook": "Smoobu-webhook gebruiken (direct bijwerken, vereist Nabu Casa of een externe HTTPS-URL)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "calendar": {
+      "bookings": { "name": "Boekingen" },
+      "all_bookings": { "name": "Alle boekingen" }
+    },
+    "sensor": {
+      "unread_messages": { "name": "Ongelezen berichten" },
+      "latest_message": { "name": "Laatste bericht" },
+      "arrivals_today": { "name": "Aankomsten vandaag" },
+      "departures_today": { "name": "Vertrekken vandaag" },
+      "upcoming_bookings": { "name": "Boekingen komende 30 dagen" },
+      "current_guest": { "name": "Huidige gast" },
+      "next_arrival": { "name": "Volgende aankomst" }
+    },
+    "binary_sensor": {
+      "occupied": { "name": "Bezet" }
+    }
+  },
+  "selector": {
+    "recipient": {
+      "options": {
+        "guest": "Gast",
+        "host": "Host (eigen notitie)"
+      }
+    }
+  },
+  "services": {
+    "send_message": {
+      "name": "Bericht versturen",
+      "description": "Stuur een bericht naar de gast (of een host-notitie) van een Smoobu-boeking.",
+      "fields": {
+        "config_entry_id": { "name": "Smoobu-account", "description": "Alleen nodig bij meerdere accounts." },
+        "reservation_id": { "name": "Boekings-ID", "description": "Smoobu-reserverings-ID." },
+        "message": { "name": "Bericht", "description": "Tekst (platte tekst of HTML)." },
+        "subject": { "name": "Onderwerp", "description": "Optioneel onderwerp." },
+        "recipient": { "name": "Ontvanger", "description": "Gast of host." },
+        "internal": { "name": "Intern", "description": "Alleen bij host: niet zichtbaar voor de gast." }
+      }
+    },
+    "get_messages": {
+      "name": "Berichten ophalen",
+      "description": "Geeft het volledige gesprek van een boeking terug.",
+      "fields": {
+        "config_entry_id": { "name": "Smoobu-account", "description": "Alleen nodig bij meerdere accounts." },
+        "reservation_id": { "name": "Boekings-ID", "description": "Smoobu-reserverings-ID." },
+        "only_guest": { "name": "Alleen gastberichten", "description": "Uit = ook interne/host-berichten." }
+      }
+    },
+    "refresh": {
+      "name": "Verversen",
+      "description": "Haal boekingen en berichten nu op uit Smoobu.",
+      "fields": {
+        "config_entry_id": { "name": "Smoobu-account", "description": "Alleen nodig bij meerdere accounts." }
+      }
+    }
+  }
+}
